@@ -1,4 +1,4 @@
-"""Rebuild profile/README.md: the org's repos grouped by semester tag (e.g. hk2-2025-2026), newest first.
+"""Rebuild profile/README.md: the org's repos grouped by semester tag (e.g. semester-2-2025-2026), newest first.
 
 Usage: python build_index.py [ORG]      (needs the gh CLI, logged in)
        python build_index.py --test
@@ -7,7 +7,7 @@ import json, re, subprocess, sys
 from pathlib import Path
 
 ORG = "miyxotkem-uit"
-TAG = re.compile(r"^hk([12])-(\d{4})-(\d{4})$")
+TAG = re.compile(r"^semester-([12])-(\d{4})-(\d{4})$")
 
 
 def render(repos):
@@ -18,7 +18,7 @@ def render(repos):
         groups.setdefault(key, []).append(r)
     out = ["# UIT projects", "", "My course projects at UIT, newest semester first.", ""]
     for key in sorted((k for k in groups if k), reverse=True) + ([None] if None in groups else []):
-        out.append(f"## HK{key[1]} {key[0]}-{key[0] + 1}" if key else "## No semester tag")
+        out.append(f"## Semester {key[1]}, {key[0]}-{key[0] + 1}" if key else "## No semester tag")
         out.append("")
         for r in sorted(groups[key], key=lambda r: r["name"]):
             desc = f" — {r['description']}" if r["description"] else ""
@@ -41,8 +41,8 @@ def fetch(org):
 
 def test():
     r = lambda n, *t: {"name": n, "url": f"u/{n}", "description": None, "topics": list(t)}
-    md = render([r("A", "hk1-2025-2026"), r("B", "hk2-2025-2026"), r("C", "hk1-2026-2027"), r("D")])
-    order = [md.index(s) for s in ("HK1 2026-2027", "HK2 2025-2026", "HK1 2025-2026", "No semester tag")]
+    md = render([r("A", "semester-1-2025-2026"), r("B", "semester-2-2025-2026"), r("C", "semester-1-2026-2027"), r("D")])
+    order = [md.index(s) for s in ("Semester 1, 2026-2027", "Semester 2, 2025-2026", "Semester 1, 2025-2026", "No semester tag")]
     assert order == sorted(order), md
     print("ok")
 

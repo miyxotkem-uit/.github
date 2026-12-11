@@ -2,7 +2,7 @@
 
 Holds the org front page (`profile/README.md`).
 
-To add a project: transfer the repo here, give it a semester tag like `hk2-2026-2027`, then run
+To add a project: transfer the repo here, give it a semester tag like `semester-2-2026-2027`, then run
 
     python build_index.py
 
