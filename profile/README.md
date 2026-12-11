@@ -15,3 +15,7 @@ My course projects at UIT, newest semester first.
 ## Semester 1, 2025-2026
 
 - [IT008](https://github.com/miyxotkem-uit/IT008) — Movie Manager — cinema ticketing & operations desktop app (C#, WinForms, SQL Server). UIT IT008 Visual Programming project.
+
+## Other
+
+- [readme-template](https://github.com/miyxotkem-uit/readme-template) — README template for UIT course projects — SVG banner generator, README checker and a Vietnamese guide. Click "Use this template" to start.

@@ -6,4 +6,4 @@ To add a project: transfer the repo here, give it a semester tag like `semester-
 
     python build_index.py
 
-and commit `profile/README.md`. Repos without a tag show under "No semester tag".
+and commit `profile/README.md`. Repos without a tag show under "Other".
